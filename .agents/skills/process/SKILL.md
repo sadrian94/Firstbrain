@@ -9,7 +9,7 @@ version: 3.0.0
 
 Scans `00 - Inbox/` for Markdown files whose body begins with `PROMPT:`, **fully executes** the instructions by creating richly detailed notes in the correct PARA folders, links them to the appropriate MOCs, connects them to existing vault notes, archives the prompt to `03 - Resources/Prompts/` with execution metadata, and logs every action to per-project and global changelogs.
 
-**Key difference from v1:** The processor doesn't just *catalog* prompts -- it **executes** them. When a prompt says "create a project structure", Claude analyzes the request (including external sources like GitHub repos), creates all requested files with **real, detailed content**, and documents everything in Obsidian.
+**Key difference from v1:** The processor doesn't just *catalog* prompts -- it **executes** them. When a prompt says "create a project structure", the AI analyzes the request (including external sources like GitHub repos), creates all requested files with **real, detailed content**, and documents everything in Obsidian.
 
 ## Usage
 
@@ -26,7 +26,7 @@ Scans `00 - Inbox/` for Markdown files whose body begins with `PROMPT:`, **fully
 4. **Link** new files to the appropriate MOCs in `06 - Atlas/MOCs/` (static link insertion for non-Dataview MOCs, or note that Dataview will auto-list)
 5. **Connect** new files to existing related notes using `/connect` logic (tag overlap + link adjacency)
 6. **Archive** the processed prompt file to `03 - Resources/Prompts/` with metadata recording execution results
-7. **Log** all actions to the project's CHANGELOG.md and to `.claude/changelog.md`
+7. **Log** all actions to the project's CHANGELOG.md and to `{DATA_DIR}/changelog.md`
 
 ## Prompt File Format
 
@@ -52,7 +52,7 @@ The `PROMPT:` marker must appear as the first non-whitespace content after any f
 
 ## Execution Flow
 
-Claude follows these steps when `/process` is invoked:
+The AI follows these steps when `/process` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to rebuild if stale.
 
@@ -64,7 +64,7 @@ Claude follows these steps when `/process` is invoked:
 
    a. **Read and parse:** Extract the prompt text after `PROMPT:`.
 
-   b. **Analyze intent:** Claude reads the prompt and determines:
+   b. **Analyze intent:** The AI reads the prompt and determines:
       - What files to create (projects, resources, tasks, etc.)
       - What note types to use (project, resource, zettel, tool, etc.)
       - What tags apply
@@ -111,7 +111,7 @@ const path = require('path');
 ensureFreshIndexes('.');
 
 // 2. Load indexes
-const indexDir = path.join('.', '.claude', 'indexes');
+const indexDir = path.join('.', '{DATA_DIR}', 'indexes');
 const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
 const tagIndex = loadJson(path.join(indexDir, 'tag-index.json'));
 const linkMap = loadJson(path.join(indexDir, 'link-map.json'));
@@ -123,8 +123,8 @@ const promptFiles = discoverPromptFiles('.', vaultIndex);
 for (const pf of promptFiles) {
   const promptText = extractPromptText(pf.content);
 
-  // Claude analyzes promptText and determines what to create...
-  // (This is where Claude's reasoning takes over)
+  // The AI analyzes promptText and determines what to create...
+  // (This is where the AI's reasoning takes over)
 
   // After creating files, log each action:
   appendChangelog('.', {
@@ -160,7 +160,7 @@ Each project gets a `CHANGELOG.md` in its project folder. Format:
 - **Linked** to [[Projects MOC]], [[Resources MOC]]
 ```
 
-Global actions are also logged to `.claude/changelog.md`.
+Global actions are also logged to `{DATA_DIR}/changelog.md`.
 
 ## Governance
 
@@ -189,11 +189,11 @@ The [[Prompts MOC]] in `06 - Atlas/MOCs/` tracks all prompts by category and sta
 
 ## Full Execution Model
 
-When `/process` encounters a prompt, Claude doesn't just file it -- Claude **acts on it**:
+When `/process` encounters a prompt, the AI doesn't just file it -- the AI **acts on it**:
 
 ### What "full execution" means:
 
-1. **External Research:** If the prompt references a URL (GitHub repo, docs, etc.), Claude fetches and analyzes the content
+1. **External Research:** If the prompt references a URL (GitHub repo, docs, etc.), the AI fetches and analyzes the content
 2. **Rich Content Creation:** Each note gets filled with real, detailed content -- not just template placeholders:
    - Project notes: full architecture, tech stack tables, task lists, setup instructions
    - Tool notes: actual setup commands, feature tables, tips & tricks
@@ -218,7 +218,7 @@ Output (created in vault):
 - `01 - Projects/CHANGELOG.md` -- Log of all created files
 - `03 - Resources/Prompts/Prompt -- Name.md` -- Archived prompt with execution metadata
 
-### Execution checklist (Claude follows for every prompt):
+### Execution checklist (the AI follows for every prompt):
 
 - [ ] Read and understand the full prompt text
 - [ ] If URLs referenced: fetch and analyze external content
@@ -239,7 +239,7 @@ When files from external AI tools (Gemini, Kimi, etc.) are placed in `00 - Inbox
 
 ## Limitations
 
-- **Claude-dependent:** Prompt interpretation and content creation relies on Claude's reasoning. The utility module handles discovery, archiving, and logging.
+- **AI-dependent:** Prompt interpretation and content creation relies on the AI's reasoning. The utility module handles discovery, archiving, and logging.
 - **Single-pass:** Each prompt is processed once. Create a new prompt to iterate on results.
 - **No undo:** Created files follow normal vault governance. They can be archived but not auto-deleted.
 - **Prompt format:** The `PROMPT:` prefix is required. Notes without it are ignored (use `/triage` for those).

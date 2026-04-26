@@ -33,11 +33,11 @@ A three-part vault consistency audit that detects frontmatter issues, stale proj
 
 ## Execution Flow
 
-Claude follows these steps when `/maintain` is invoked:
+The AI follows these steps when `/maintain` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` from health-utils to rebuild indexes if stale (>5 min).
 
-2. **Load indexes:** Read `vault-index.json` and `link-map.json` from `.claude/indexes/`.
+2. **Load indexes:** Read `vault-index.json` and `link-map.json` from `{DATA_DIR}/indexes/`.
 
 3. **Run consistency checks:** Call `runConsistencyChecks(vaultIndex)` to detect frontmatter and tag issues across all notes. Returns categorized issues (critical, warning, info) with auto-fix eligibility.
 
@@ -58,7 +58,7 @@ Claude follows these steps when `/maintain` is invoked:
 
 9. **Re-scan:** Call `scan('.')` after any modifications to rebuild indexes with the changes.
 
-10. **Log actions** to `.claude/changelog.md` for any structural changes or auto-fixes applied.
+10. **Log actions** to `{DATA_DIR}/changelog.md` for any structural changes or auto-fixes applied.
 
 ## Report Format
 
@@ -106,7 +106,7 @@ Explicit governance zone mapping for all /maintain actions:
 | System | Delete system files | NEVER |
 | Read-only | Outdated reference detection, stale project flagging | READ-ONLY |
 
-**AUTO actions** are applied immediately when `--fix` is used. Each auto-fix is logged to `.claude/changelog.md`.
+**AUTO actions** are applied immediately when `--fix` is used. Each auto-fix is logged to `{DATA_DIR}/changelog.md`.
 
 **PROPOSE actions** are presented to the user with context and rationale. The user decides whether to apply them.
 

@@ -1,0 +1,7 @@
+description = "Knowledge graph analysis -- statistics, clusters, paths, bridges, PageRank"
+prompt = """
+Execute the /graph skill. Read and follow the instructions in .agents/skills/graph/SKILL.md exactly.
+Use the backing scripts described in the SKILL.md file.
+
+User arguments: {{args}}
+"""

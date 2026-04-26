@@ -1,0 +1,7 @@
+description = "Classify inbox notes by type, auto-tag high-confidence items, and propose folder moves"
+prompt = """
+Execute the /triage skill. Read and follow the instructions in .agents/skills/triage/SKILL.md exactly.
+Use the backing scripts described in the SKILL.md file.
+
+User arguments: {{args}}
+"""

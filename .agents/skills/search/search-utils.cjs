@@ -10,6 +10,7 @@ const path = require('path');
 const { blobToVector, extractBodyText } = require('./embedder.cjs');
 const { loadJson } = require('../scan/utils.cjs');
 const { scan } = require('../scan/scanner.cjs');
+const { indexPath } = require('../config.cjs');
 
 // ---------- Cosine Similarity ----------
 
@@ -288,7 +289,7 @@ function formatSearchResults(results, query, vaultRoot) {
  * @returns {object|null} Scan result if scan was triggered, null if indexes are fresh
  */
 function ensureFreshIndexes(vaultRoot) {
-  const indexDir = path.join(vaultRoot, '.claude', 'indexes');
+  const indexDir = indexPath(vaultRoot);
   const scanStatePath = path.join(indexDir, 'scan-state.json');
   const scanState = loadJson(scanStatePath);
 

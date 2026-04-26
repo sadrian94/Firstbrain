@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
+const { memoryPath, indexPath: cfgIndexPath } = require('../config.cjs');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -41,12 +42,12 @@ function slugify(name) {
 // ---------------------------------------------------------------------------
 
 /**
- * Parse .claude/memory/insights.md into a structured object.
+ * Parse memory/insights.md into a structured object.
  * @param {string} vaultRoot - Path to vault root
  * @returns {{ updated: string|null, entryCount: number, categories: Object<string, Array<{title: string, observation: string, confidence: number, observations: number, lastSeen: string}>> }}
  */
 function parseInsights(vaultRoot) {
-  const filePath = path.join(vaultRoot, '.claude', 'memory', 'insights.md');
+  const filePath = memoryPath(vaultRoot, 'insights.md');
 
   if (!fs.existsSync(filePath)) {
     return { updated: null, entryCount: 0, categories: {} };
@@ -158,13 +159,13 @@ function parseInsights(vaultRoot) {
 }
 
 /**
- * Write structured insight data to .claude/memory/insights.md.
+ * Write structured insight data to memory/insights.md.
  * Rewrites the entire file (not append).
  * @param {string} vaultRoot - Path to vault root
  * @param {{ categories: Object<string, Array<{title: string, observation: string, confidence: number, observations: number, lastSeen: string}>> }} insightData
  */
 function writeInsights(vaultRoot, insightData) {
-  const dir = path.join(vaultRoot, '.claude', 'memory');
+  const dir = memoryPath(vaultRoot);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
@@ -184,7 +185,7 @@ function writeInsights(vaultRoot, insightData) {
     '',
     '# Long-term Insights',
     '',
-    "Claude's distilled understanding of vault patterns, recurring themes, and organizational habits. Updated during significant vault activity. User-editable -- corrections are respected.",
+    "AI-distilled understanding of vault patterns, recurring themes, and organizational habits. Updated during significant vault activity. User-editable -- corrections are respected.",
     '',
   ];
 
@@ -598,7 +599,7 @@ function pruneInsights(insightData) {
  * @returns {Array<{ path: string, name: string, status: string }>}
  */
 function getActiveProjects(vaultRoot) {
-  const indexPath = path.join(vaultRoot, '.claude', 'indexes', 'vault-index.json');
+  const indexPath = cfgIndexPath(vaultRoot, 'vault-index.json');
   const index = loadJson(indexPath);
 
   if (!index || !index.notes) return [];
@@ -628,7 +629,7 @@ function getActiveProjects(vaultRoot) {
  */
 function createProjectMemory(vaultRoot, projectNote) {
   const slug = slugify(projectNote.name);
-  const filePath = path.join(vaultRoot, '.claude', 'memory', `project-${slug}.md`);
+  const filePath = memoryPath(vaultRoot, `project-${slug}.md`);
 
   if (fs.existsSync(filePath)) {
     return { created: false, reason: 'already exists' };
@@ -652,7 +653,7 @@ function createProjectMemory(vaultRoot, projectNote) {
     `# Project Memory: ${projectNote.name}`,
     '',
     '## Current Status',
-    `${status} -- (context will be filled as Claude interacts with this project)`,
+    `${status} -- (context will be filled as the AI interacts with this project)`,
     '',
     '## Key Decisions',
     '- (Decisions will be tracked here as they are made)',
@@ -680,7 +681,7 @@ function createProjectMemory(vaultRoot, projectNote) {
  * @returns {{ archived: boolean, path?: string, reason?: string, lessonsDistilled?: number }}
  */
 function archiveProjectMemory(vaultRoot, slug) {
-  const sourcePath = path.join(vaultRoot, '.claude', 'memory', `project-${slug}.md`);
+  const sourcePath = memoryPath(vaultRoot, `project-${slug}.md`);
 
   if (!fs.existsSync(sourcePath)) {
     return { archived: false, reason: 'file not found' };
@@ -772,7 +773,7 @@ function archiveProjectMemory(vaultRoot, slug) {
   // 2. Copy to archive (never delete source -- governance)
   // -----------------------------------------------------------------------
 
-  const archiveDir = path.join(vaultRoot, '.claude', 'memory', 'archive');
+  const archiveDir = memoryPath(vaultRoot, 'archive');
   if (!fs.existsSync(archiveDir)) {
     fs.mkdirSync(archiveDir, { recursive: true });
   }
@@ -882,7 +883,7 @@ function generateMemoryOverview(vaultRoot) {
 
   sections.push('## Project Memories');
 
-  const memDir = path.join(vaultRoot, '.claude', 'memory');
+  const memDir = memoryPath(vaultRoot);
   let projectFiles = [];
   try {
     const files = fs.readdirSync(memDir);

@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
+const { DATA_DIR, indexPath } = require('../config.cjs');
 
 // ---------- Topic-to-Tag Conversion ----------
 
@@ -40,7 +41,7 @@ function topicToTag(topic) {
  * tag matching, title matching, and optional semantic search.
  *
  * Exclusions: templates (05 - Templates/), atlas navigation (06 - Atlas/),
- * system files (.claude/), and template-flagged notes.
+ * system files (data dir), and template-flagged notes.
  *
  * @param {string} vaultRoot - Path to vault root
  * @param {string} topic - The topic to search for
@@ -66,7 +67,7 @@ async function findTopicNotes(vaultRoot, topic) {
     // Exclude templates, atlas, system files
     if (notePath.startsWith('05 - Templates/')) return;
     if (notePath.startsWith('06 - Atlas/')) return;
-    if (notePath.startsWith('.claude/')) return;
+    if (notePath.startsWith(`${DATA_DIR}/`)) return;
 
     if (noteMap.has(notePath)) {
       const entry = noteMap.get(notePath);
@@ -82,7 +83,7 @@ async function findTopicNotes(vaultRoot, topic) {
   }
 
   // --- Layer 1: Tag matching ---
-  const tagIndexPath = path.join(vaultRoot, '.claude', 'indexes', 'tag-index.json');
+  const tagIndexPath = indexPath(vaultRoot, 'tag-index.json');
   const tagIndex = loadJson(tagIndexPath);
 
   if (tagIndex && tagIndex.tags) {
@@ -97,7 +98,7 @@ async function findTopicNotes(vaultRoot, topic) {
   }
 
   // --- Layer 2: Title matching ---
-  const vaultIndexPath = path.join(vaultRoot, '.claude', 'indexes', 'vault-index.json');
+  const vaultIndexPath = indexPath(vaultRoot, 'vault-index.json');
   const vaultIndex = loadJson(vaultIndexPath);
 
   if (vaultIndex && vaultIndex.notes) {
@@ -224,7 +225,7 @@ function createSynthesisNote(vaultRoot, topic, content, sourceNotes) {
     '',
     `# ${noteName}`,
     '',
-    '> Claude-synthesized summary based on vault knowledge.',
+    '> AI-synthesized summary based on vault knowledge.',
     '',
     content,
     '',

@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
 const { getTemplateInfo } = require('../create/create-utils.cjs');
+const { DATA_DIR } = require('../config.cjs');
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -26,7 +27,7 @@ const PROMPT_MARKER_RE = /^\s*PROMPT:\s*/i;
 const PROMPTS_ARCHIVE = '03 - Resources/Prompts';
 
 /** Global changelog path. */
-const GLOBAL_CHANGELOG = '.claude/changelog.md';
+const GLOBAL_CHANGELOG = `${DATA_DIR}/changelog.md`;
 
 // ---------------------------------------------------------------------------
 // Prompt Discovery
@@ -154,7 +155,7 @@ function appendProjectChangelog(vaultRoot, projectFolder, entry) {
 }
 
 /**
- * Append an entry to the global .claude/changelog.md.
+ * Append an entry to the global changelog.
  * Creates the file if it doesn't exist.
  *
  * @param {string} vaultRoot - Path to the vault root
@@ -172,7 +173,7 @@ function appendGlobalChangelog(vaultRoot, entry) {
   if (fs.existsSync(changelogPath)) {
     content = fs.readFileSync(changelogPath, 'utf8');
   } else {
-    content = '# Changelog\n\nSignificant vault actions logged by Claude.\n';
+    content = '# Changelog\n\nSignificant vault actions logged by the AI.\n';
   }
 
   const dateHeader = `\n## ${entry.date}\n`;

@@ -54,4 +54,4 @@ After each scan cycle, show a one-line status:
 
 ## Implementation Note
 
-This skill uses Claude Code's `/loop` mechanism or manual polling. Claude reads the Inbox, processes files, and waits. The user can continue chatting -- watch runs between interactions.
+This skill uses the AI's polling mechanism or manual iteration. The AI reads the Inbox, processes files, and waits. The user can continue chatting -- watch runs between interactions.

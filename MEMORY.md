@@ -4,7 +4,7 @@ updated:
 
 # Working Memory
 
-Claude's persistent context across sessions. Updated after significant actions.
+AI persistent context across sessions. Updated after significant actions.
 
 ## Active Projects
 
@@ -26,7 +26,7 @@ Claude's persistent context across sessions. Updated after significant actions.
 
 ## Topic Files
 
-Detailed per-area context lives in `.claude/memory/`:
-- [[.claude/memory/projects.md]] -- per-project state, decisions, blockers
-- [[.claude/memory/preferences.md]] -- user patterns and preferences
-- [[.claude/memory/insights.md]] -- long-term patterns and organizational insights (Layer 3)
+Detailed per-area context lives in the data directory (`{DATA_DIR}/memory/`):
+- `{DATA_DIR}/memory/projects.md` -- per-project state, decisions, blockers
+- `{DATA_DIR}/memory/preferences.md` -- user patterns and preferences
+- `{DATA_DIR}/memory/insights.md` -- long-term patterns and organizational insights (Layer 3)

@@ -1,6 +1,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Obsidian-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white" alt="Obsidian" />
-  <img src="https://img.shields.io/badge/Claude_Code-F97316?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/Gemini_CLI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini CLI" />
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
 </p>
 
@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>AI-Native Second Brain, Execution Engine &amp; Knowledge Graph</strong><br/>
-  <em>You think. Claude organizes, codes, ships, and discovers connections.</em>
+  <em>You think. The AI organizes, codes, ships, and discovers connections.</em>
 </p>
 
 <p align="center">
@@ -34,11 +34,11 @@
 
 ## What is Firstbrain?
 
-Firstbrain turns an Obsidian vault into an **AI command center**. Claude Code organizes your notes, **executes your instructions** (writing code, creating projects, pushing to GitHub), and **discovers hidden connections** in your knowledge using graph algorithms -- all documented as interconnected markdown.
+Firstbrain turns an Obsidian vault into an **AI command center**. Your AI agent organizes your notes, **executes your instructions** (writing code, creating projects, pushing to GitHub), and **discovers hidden connections** in your knowledge using graph algorithms -- all documented as interconnected markdown.
 
-**Without Claude Code** -- a structured Obsidian starter vault (PARA folders, 12 templates, 9 MOCs).
+**Without an AI agent** -- a structured Obsidian starter vault (PARA folders, 12 templates, 9 MOCs).
 
-**With Claude Code** -- a second brain that thinks, builds, ships, and understands its own structure.
+**With an AI agent** -- a second brain that thinks, builds, ships, and understands its own structure.
 
 > **[Cheatsheet](Cheatsheet.md)** -- All 15 skills with every command, subcommand, and flag. Copy & paste ready.
 
@@ -56,7 +56,7 @@ Firstbrain turns an Obsidian vault into an **AI command center**. Claude Code or
 
 ### One-Click Launcher
 
-Double-click to start. The launcher checks Node.js, Claude Code CLI, validates the vault, and launches:
+Double-click to start. The launcher checks Node.js, the AI CLI, validates the vault, and launches:
 
 <p align="center">
   <code>start.sh</code> (Linux/macOS) &nbsp;&bull;&nbsp; <code>start.bat</code> (Windows) &nbsp;&bull;&nbsp; <code>start.command</code> (macOS Finder)
@@ -160,5 +160,5 @@ git commit -m "feat: add my feature" && git push origin feature/my-feature
 ---
 
 <p align="center">
-  <sub>Built with Obsidian + Claude Code</sub>
+  <sub>Built with Obsidian + AI Agents</sub>
 </p>

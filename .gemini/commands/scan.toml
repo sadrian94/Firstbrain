@@ -1,0 +1,7 @@
+description = "Scan the vault and rebuild cached indexes for all .md files"
+prompt = """
+Execute the /scan skill. Read and follow the instructions in .agents/skills/scan/SKILL.md exactly.
+Use the backing scripts described in the SKILL.md file.
+
+User arguments: {{args}}
+"""

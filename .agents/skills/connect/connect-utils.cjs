@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
+const { indexPath } = require('../config.cjs');
 
 /**
  * Discover related notes for a given note using tag overlap and link adjacency.
@@ -192,7 +193,7 @@ function formatEnhancedConnections(results) {
  */
 function ensureFreshIndexes(vaultRoot) {
   const resolvedRoot = path.resolve(vaultRoot);
-  const indexDir = path.join(resolvedRoot, '.claude', 'indexes');
+  const indexDir = indexPath(resolvedRoot);
   const scanState = loadJson(path.join(indexDir, 'scan-state.json'));
   const STALE_MS = 5 * 60 * 1000;
 

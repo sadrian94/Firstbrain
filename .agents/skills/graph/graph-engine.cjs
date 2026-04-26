@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { indexPath: cfgIndexPath } = require('../config.cjs');
 
 // ─── Graph Construction ──────────────────────────────────────────────
 
@@ -645,7 +646,7 @@ function proposeStructure(graph, vaultIndex, tagIndex) {
  * @returns {{ graph: object, vaultIndex: object, linkMap: object, tagIndex: object }}
  */
 function loadAndBuild(vaultRoot) {
-  const indexDir = path.join(vaultRoot, '.claude', 'indexes');
+  const indexDir = cfgIndexPath(vaultRoot);
 
   const readJSON = (file) => {
     const fullPath = path.join(indexDir, file);

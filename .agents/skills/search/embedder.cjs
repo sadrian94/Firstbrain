@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
+const { dataPath } = require('../config.cjs');
 
 // ---------- Module-level caches ----------
 
@@ -26,7 +27,7 @@ let _vaultRootForPipeline = null;
  * @returns {DatabaseSync} The database instance
  */
 function openDb(vaultRoot) {
-  const dbPath = path.join(vaultRoot, '.claude', 'embeddings.db');
+  const dbPath = dataPath(vaultRoot, 'embeddings.db');
   const dir = path.dirname(dbPath);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
@@ -99,7 +100,7 @@ function blobToVector(blob) {
  * @returns {{ totalEmbeddings: number, latestUpdate: string|null, oldestUpdate: string|null }}
  */
 function getEmbeddingStatus(vaultRoot) {
-  const dbPath = path.join(vaultRoot, '.claude', 'embeddings.db');
+  const dbPath = dataPath(vaultRoot, 'embeddings.db');
   if (!fs.existsSync(dbPath)) {
     return { totalEmbeddings: 0, latestUpdate: null, oldestUpdate: null };
   }
@@ -137,7 +138,7 @@ async function generateEmbedding(text, vaultRoot) {
   if (!_pipeline) {
     try {
       const { pipeline } = await import('@huggingface/transformers');
-      const cacheDir = path.join(vaultRoot || '.', '.claude', '.models');
+      const cacheDir = dataPath(vaultRoot || '.', '.models');
       _vaultRootForPipeline = vaultRoot || '.';
       _pipeline = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
         cache_dir: cacheDir,

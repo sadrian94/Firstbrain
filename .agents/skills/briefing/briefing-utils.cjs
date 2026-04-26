@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
 const { getActiveProjects, parseInsights } = require('../memory/memory-utils.cjs');
+const { DATA_DIR, indexPath } = require('../config.cjs');
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -46,14 +47,14 @@ function folderOf(notePath) {
 
 /**
  * Check whether a note path should be excluded from recent-changes reporting.
- * Excludes templates, .claude/ system files, and 06 - Atlas/ navigation notes.
+ * Excludes templates, data dir system files, and 06 - Atlas/ navigation notes.
  * @param {string} notePath - Vault-relative path
  * @param {object} noteData - Vault index entry for the note
  * @returns {boolean} True if the note should be excluded
  */
 function isExcludedFromRecent(notePath, noteData) {
   if (noteData.isTemplate) return true;
-  if (notePath.startsWith('.claude/')) return true;
+  if (notePath.startsWith(`${DATA_DIR}/`)) return true;
   if (notePath.startsWith('06 - Atlas/')) return true;
   return false;
 }
@@ -66,7 +67,7 @@ function isExcludedFromRecent(notePath, noteData) {
  * Extract recently modified notes from the vault index.
  *
  * Returns notes modified within the lookback window, sorted newest-first.
- * Excludes templates, .claude/ system files, and 06 - Atlas/ navigation notes.
+ * Excludes templates, data dir system files, and 06 - Atlas/ navigation notes.
  *
  * @param {object} vaultIndex - Parsed vault-index.json with { notes: { path: { name, type, mtime, ... } } }
  * @param {number} [lookbackMs=DEFAULT_LOOKBACK_MS] - Lookback period in milliseconds (default 48h)
@@ -158,7 +159,7 @@ function getStaleProjects(vaultIndex, staleDays) {
  *
  * This is the main entry point for the /briefing skill. It aggregates data from
  * the vault index, project memories, insights, and MEMORY.md into a single
- * structured object that Claude uses to compose the briefing output.
+ * structured object that the AI uses to compose the briefing output.
  *
  * @param {string} vaultRoot - Path to the vault root directory
  * @returns {{
@@ -174,7 +175,7 @@ function getStaleProjects(vaultIndex, staleDays) {
  */
 function gatherBriefingData(vaultRoot) {
   const resolvedRoot = path.resolve(vaultRoot);
-  const indexDir = path.join(resolvedRoot, '.claude', 'indexes');
+  const indexDir = indexPath(resolvedRoot);
 
   // -----------------------------------------------------------------------
   // 1. Load vault index

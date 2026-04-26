@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
+const { DATA_DIR } = require('../config.cjs');
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -148,7 +149,7 @@ function serializeSimpleYaml(obj) {
 /**
  * Check whether a note should be excluded from consistency checks.
  *
- * Excludes: templates, 06 - Atlas/ notes, .claude/ system files,
+ * Excludes: templates, 06 - Atlas/ notes, data dir system files,
  * and well-known system notes (Home, START HERE, etc.).
  *
  * @param {string} notePath - Vault-relative note path
@@ -158,7 +159,7 @@ function serializeSimpleYaml(obj) {
 function isExcluded(notePath, noteData) {
   if (noteData.isTemplate) return true;
   if (notePath.startsWith('06 - Atlas/')) return true;
-  if (notePath.startsWith('.claude/')) return true;
+  if (notePath.startsWith(`${DATA_DIR}/`)) return true;
   if (notePath.startsWith('05 - Templates/')) return true;
 
   const name = noteData.name || '';
@@ -198,7 +199,7 @@ function formatDate(dateVal) {
  * - Invalid status value (warning, not autoFixable)
  * - Tag casing (warning, autoFixable -- lowercase all tags)
  *
- * Excludes templates, 06 - Atlas/, .claude/, and system notes.
+ * Excludes templates, 06 - Atlas/, data dir, and system notes.
  *
  * @param {object} vaultIndex - Parsed vault-index.json
  * @returns {{ critical: Array, warning: Array, info: Array }}

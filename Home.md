@@ -97,6 +97,6 @@ Empty here? That is by design — your brain grows with you.
 - [[Workflow Guide]] — How to work with the system daily
 - [[Cheatsheet]] — All 15 skills and commands at a glance
 - [[Tag Conventions]] — Available tags and when to use them
-- [[CLAUDE|Claude Code]] — AI assistant for your Second Brain
+- [[GEMINI|AI Assistant]] — AI agent for your Second Brain
 
 *Use the Graph View (**Ctrl/Cmd+G**) to see all connections.*

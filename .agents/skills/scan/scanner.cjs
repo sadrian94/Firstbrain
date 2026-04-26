@@ -12,6 +12,7 @@ const path = require('path');
 const { hashContent, writeJsonAtomic, discoverFiles, loadJson } = require('./utils.cjs');
 const { parseFile } = require('./parser.cjs');
 const { buildLinkMap, buildTagIndex } = require('./indexer.cjs');
+const { indexPath } = require('../config.cjs');
 
 /**
  * Classify file changes by comparing current files against previous scan state.
@@ -112,7 +113,7 @@ function mergeResults(parsed, unchangedFiles, prevIndex) {
  * @param {object} [options] - Scan options
  * @param {boolean} [options.full=false] - Force full re-scan ignoring hashes
  * @param {boolean} [options.verbose=false] - Return per-file details in results
- * @param {string} [options.indexDir] - Where to write index files (default: .claude/indexes)
+ * @param {string} [options.indexDir] - Where to write index files (default: DATA_DIR/indexes)
  * @returns {object} Scan results with counts and optional details
  */
 function scan(vaultRoot, options = {}) {
@@ -122,7 +123,7 @@ function scan(vaultRoot, options = {}) {
     const resolvedRoot = path.resolve(vaultRoot);
     const full = options.full || false;
     const verbose = options.verbose || false;
-    const indexDir = options.indexDir || path.join(resolvedRoot, '.claude', 'indexes');
+    const indexDir = options.indexDir || indexPath(resolvedRoot);
 
     // Phase 1: Discover all .md files
     const currentFiles = discoverFiles(resolvedRoot);
@@ -243,7 +244,7 @@ async function scanWithEmbeddings(vaultRoot, options = {}) {
 
   try {
     const resolvedRoot = path.resolve(vaultRoot);
-    const indexDir = options.indexDir || path.join(resolvedRoot, '.claude', 'indexes');
+    const indexDir = options.indexDir || indexPath(resolvedRoot);
     const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
 
     if (!vaultIndex) {

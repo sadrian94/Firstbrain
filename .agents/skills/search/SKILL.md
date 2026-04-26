@@ -26,7 +26,7 @@ Multi-word concept search across all vault notes.
 Natural language in conversation:
 > "Find notes related to time management"
 
-Claude uses /search internally to locate relevant notes.
+The AI uses /search internally to locate relevant notes.
 
 ## Setup (One-Time)
 
@@ -62,7 +62,7 @@ _Searched via semantic similarity_
 
 ## Execution Flow
 
-Steps Claude follows when executing `/search`:
+Steps the AI follows when executing `/search`:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to auto-scan if scan-state is stale (>5 min).
 
@@ -75,7 +75,7 @@ Steps Claude follows when executing `/search`:
    d. Format results with excerpts via `formatSearchResults(results, query, '.')` -- reads note files for top results, extracts body text, generates query-relevant excerpts automatically
 
 4. **If embeddings unavailable (keyword fallback):**
-   a. Load `vault-index.json` and `tag-index.json` from `.claude/indexes/`
+   a. Load `vault-index.json` and `tag-index.json` from `{DATA_DIR}/indexes/`
    b. Run `keywordSearch(query, vaultIndex, tagIndex)` -- matches tags (+2) and titles (+1)
    c. Format results with excerpts via `formatSearchResults(results, query, '.')` -- excerpt extraction works the same way for keyword results
    d. Append note: "Tip: Install @huggingface/transformers for semantic search (finds notes by meaning, not just keywords)"
@@ -86,7 +86,7 @@ Steps Claude follows when executing `/search`:
 
 ## Implicit Search
 
-When a user asks about vault content during conversation and existing index lookups yield poor results, Claude may use semantic search internally to find relevant notes. Start conservative -- do not trigger embedding search on every conversation turn. Use it when keyword/tag searches are insufficient.
+When a user asks about vault content during conversation and existing index lookups yield poor results, the AI may use semantic search internally to find relevant notes. Start conservative -- do not trigger embedding search on every conversation turn. Use it when keyword/tag searches are insufficient.
 
 ## Code Example
 
@@ -112,7 +112,7 @@ async function search(query, vaultRoot) {
     return formatSearchResults(results, query, vaultRoot);
   } else {
     // Keyword fallback path
-    const indexDir = path.join(vaultRoot, '.claude', 'indexes');
+    const indexDir = path.join(vaultRoot, '{DATA_DIR}', 'indexes');
     const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
     const tagIndex = loadJson(path.join(indexDir, 'tag-index.json'));
     const results = keywordSearch(query, vaultIndex, tagIndex);
@@ -125,8 +125,8 @@ async function search(query, vaultRoot) {
 
 ## Embedding Management
 
-- **Storage:** `.claude/embeddings.db` (SQLite database, WAL mode for concurrent reads)
-- **Model cache:** `.claude/.models/` after first download (~23MB)
+- **Storage:** `{DATA_DIR}/embeddings.db` (SQLite database, WAL mode for concurrent reads)
+- **Model cache:** `{DATA_DIR}/.models/` after first download (~23MB)
 - **Embedding sync:** Happens during `/scan` (Plan 04-03 integrates this)
 - **Status check:** Use `/memory` to check embedding index status (total embeddings, latest update)
 

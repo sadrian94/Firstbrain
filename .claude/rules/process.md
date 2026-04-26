@@ -13,7 +13,7 @@ When the user types `/process`, or when `/watch` detects new files, scan the Inb
 
 Scan `00 - Inbox/` (not Daily Notes subfolder) for files with these markers after optional frontmatter:
 
-| Marker | Mode | What Claude does |
+| Marker | Mode | What the AI does |
 |--------|------|-----------------|
 | `PROMPT:` | **Vault mode** | Create vault notes, fill templates, link to MOCs |
 | `ACTION:` | **Execution mode** | Execute instructions: code, files, git, shell commands |
@@ -58,7 +58,7 @@ Multiple lines are fine.
 Be as specific or as vague as you want.
 ```
 
-If `project:` is missing, Claude infers from context or asks.
+If `project:` is missing, the AI infers from context or asks.
 
 ## Governance
 

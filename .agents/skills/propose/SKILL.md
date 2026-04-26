@@ -71,7 +71,7 @@ Orphan: "Tool -- Podman" (0 links in, 1 out)
 ## Governance
 
 - **READ-ONLY analysis.** Proposals are displayed, never auto-applied.
-- User explicitly approves each change before Claude modifies any file.
+- User explicitly approves each change before the AI modifies any file.
 - This is a PROPOSE-level skill -- everything requires user confirmation.
 - Creating new MOCs = PROPOSE (new structure)
 - Adding links = AUTO (fix broken connections)

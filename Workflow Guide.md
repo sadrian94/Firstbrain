@@ -53,7 +53,7 @@ Use the **[[Weekly Review]]** template:
 3. Check the calendar for the coming week
 4. Prioritize tasks
 
-## Working with Claude Code
+## Working with the AI Agent
 
 ### Quick Start
 
@@ -61,7 +61,7 @@ Use the **[[Weekly Review]]** template:
 ./start.sh    # or double-click start.bat / start.command
 ```
 
-### 13 Skills
+### 15 Skills
 
 | Do this | Command |
 |---------|---------|
@@ -87,7 +87,7 @@ Firstbrain is also an **execution engine**. Drop instructions in your Inbox:
 ACTION: Build a REST API with Flask and push to GitHub.
 ```
 
-Claude executes the instructions: creates `workspace/my-api/`, writes code, commits, pushes, and logs everything in the vault.
+The AI executes the instructions: creates `workspace/my-api/`, writes code, commits, pushes, and logs everything in the vault.
 
 - **Vault note** (`01 - Projects/`) = plan, status, decisions
 - **Workspace folder** (`workspace/`) = actual code

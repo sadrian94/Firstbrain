@@ -7,7 +7,7 @@ language:
 
 # User Preferences
 
-Patterns and preferences observed during sessions. Updated when Claude notices recurring behaviors.
+Patterns and preferences observed during sessions. Updated when the AI notices recurring behaviors.
 
 ## Confirmed Patterns
 

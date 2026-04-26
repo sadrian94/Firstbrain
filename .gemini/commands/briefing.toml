@@ -1,0 +1,7 @@
+description = "Generate a calm daily executive summary of vault state"
+prompt = """
+Execute the /briefing skill. Read and follow the instructions in .agents/skills/briefing/SKILL.md exactly.
+Use the backing scripts described in the SKILL.md file.
+
+User arguments: {{args}}
+"""

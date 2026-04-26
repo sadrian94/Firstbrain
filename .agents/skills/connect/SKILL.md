@@ -18,7 +18,7 @@ Presents a ranked list with evidence. User selects which to add.
 ## Usage
 
 ```
-/connect                      # Analyze the current note (Claude determines from context)
+/connect                      # Analyze the current note (the AI determines from context)
 /connect "Tool -- Docker"     # Analyze a specific note by name
 ```
 
@@ -43,7 +43,7 @@ Two Level 1 signals are used to score potential connections:
 
 ## Execution Flow
 
-Claude follows these steps when `/connect` is invoked:
+The AI follows these steps when `/connect` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to rebuild indexes if stale (>5 min)
 2. **Identify the target note:** From user input (e.g., `"Tool -- Docker"`) or conversation context
@@ -51,7 +51,7 @@ Claude follows these steps when `/connect` is invoked:
    ```javascript
    const { loadJson } = require('./.agents/skills/scan/utils.cjs');
    const path = require('path');
-   const indexDir = path.join('.', '.claude', 'indexes');
+   const indexDir = path.join('.', '{DATA_DIR}', 'indexes');
    const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
    const linkMap = loadJson(path.join(indexDir, 'link-map.json'));
    const tagIndex = loadJson(path.join(indexDir, 'tag-index.json'));
@@ -81,7 +81,7 @@ const path = require('path');
 ensureFreshIndexes('.');
 
 // Step 2: Load indexes
-const indexDir = path.join('.', '.claude', 'indexes');
+const indexDir = path.join('.', '{DATA_DIR}', 'indexes');
 const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
 const linkMap = loadJson(path.join(indexDir, 'link-map.json'));
 const tagIndex = loadJson(path.join(indexDir, 'tag-index.json'));
@@ -111,7 +111,7 @@ console.log(output);
    - shared tag: #productivity
 ```
 
-The user reviews the list and selects entries by number. Claude then adds the selected notes as wiki-links in the target note's `## Connections` section.
+The user reviews the list and selects entries by number. The AI then adds the selected notes as wiki-links in the target note's `## Connections` section.
 
 ## Limitations
 

@@ -7,7 +7,7 @@ version: 3.0.0
 
 # /scan -- Vault Scanner
 
-Incrementally scans all vault `.md` files, extracts Level 1 metadata (frontmatter, wiki-links, tags, headings), and writes four cached JSON indexes to `.claude/indexes/`.
+Incrementally scans all vault `.md` files, extracts Level 1 metadata (frontmatter, wiki-links, tags, headings), and writes four cached JSON indexes to the data directory (`{DATA_DIR}/indexes/`, default `.claude/indexes/`).
 
 ## Usage
 
@@ -19,7 +19,7 @@ Incrementally scans all vault `.md` files, extracts Level 1 metadata (frontmatte
 
 ## What It Does
 
-1. Discovers all `.md` files in the vault (excludes dot-directories: `.claude/`, `.obsidian/`, etc.)
+1. Discovers all `.md` files in the vault (excludes dot-directories: `.claude/`, `.obsidian/`, `.gemini/`, etc.)
 2. Compares each file's content hash against `scan-state.json` to detect changes
 3. Re-parses only added/modified files (or all files with `--full`)
 4. Writes four index files:
@@ -66,11 +66,11 @@ const result = await scanWithEmbeddings('.', { verbose: true });
 
 - Auto-scan on session start if indexes are older than 5 minutes (configurable)
 - Other skills should call `scan()` before running if indexes may be stale
-- After Claude creates or modifies vault files, call `scan()` to update indexes immediately
+- After the AI creates or modifies vault files, call `scan()` to update indexes immediately
 
 ## Index Location
 
-All indexes stored in `.claude/indexes/` (gitignored, regenerable from vault content).
+All indexes stored in `{DATA_DIR}/indexes/` (default `.claude/indexes/`, gitignored, regenerable from vault content). The data directory is configurable via `FIRSTBRAIN_DATA_DIR` env var or `config.cjs`.
 
 ## Limitations
 
@@ -86,6 +86,6 @@ Embedding sync happens automatically after file scanning when using `scanWithEmb
 - **Automatic:** Runs after every scan via `scanWithEmbeddings()`, embedding added/modified notes and removing embeddings for deleted notes
 - **Content filtering:** Only embeds content notes -- skips templates, MOCs (06 - Atlas/), and system files (Home, START HERE, Workflow Guide, Tag Conventions)
 - **Change detection:** Uses content hash to avoid re-embedding unchanged notes
-- **Model download:** First run downloads the embedding model (~23MB), cached at `.claude/.models/`
-- **Database:** Embeddings stored in `.claude/embeddings.db` (SQLite, gitignored)
+- **Model download:** First run downloads the embedding model (~23MB), cached at `{DATA_DIR}/.models/`
+- **Database:** Embeddings stored in `{DATA_DIR}/embeddings.db` (SQLite, gitignored)
 - **Graceful degradation:** If @huggingface/transformers is not installed, embedding sync is silently skipped and /scan completes normally

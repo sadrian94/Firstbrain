@@ -22,7 +22,7 @@ When invoked without a date, uses today's date. When invoked with a date, create
 
 ## Execution Flow
 
-Claude follows these steps when /daily is invoked:
+The AI follows these steps when /daily is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to refresh vault indexes if stale.
 

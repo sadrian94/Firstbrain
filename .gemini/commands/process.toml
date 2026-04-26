@@ -1,0 +1,7 @@
+description = "Scan Inbox for PROMPT/ACTION/TASK-prefixed notes, execute instructions, and archive"
+prompt = """
+Execute the /process skill. Read and follow the instructions in .agents/skills/process/SKILL.md exactly.
+Use the backing scripts described in the SKILL.md file.
+
+User arguments: {{args}}
+"""

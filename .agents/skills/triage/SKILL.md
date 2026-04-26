@@ -20,7 +20,7 @@ The inbox should not be a dumping ground. /triage transforms unorganized inbox n
 
 ## Classification Approach
 
-Claude reads each inbox note's full content and uses its own reasoning to determine the note type. There is no NLP library or keyword matching -- classification relies on Claude's understanding of the content in context.
+The AI reads each inbox note's full content and uses its own reasoning to determine the note type. There is no NLP library or keyword matching -- classification relies on the AI's understanding of the content in context.
 
 **Classification signals (strongest to weakest):**
 
@@ -30,7 +30,7 @@ Claude reads each inbox note's full content and uses its own reasoning to determ
 4. **File naming patterns** -- e.g., `Book -- ` prefix strongly signals resource, `Tool -- ` signals tool, `Decision -- ` signals decision, `Person -- ` signals person
 5. **Links and tags already present** -- shared tags with existing notes of a known type provide classification context
 
-Claude combines these signals to assign both a type and a confidence score. Strong, unambiguous signals (e.g., file named `Tool -- Docker.md` with installation instructions) yield high confidence. Weak or conflicting signals yield low confidence.
+The AI combines these signals to assign both a type and a confidence score. Strong, unambiguous signals (e.g., file named `Tool -- Docker.md` with installation instructions) yield high confidence. Weak or conflicting signals yield low confidence.
 
 ## Confidence Levels and Governance Mapping
 
@@ -38,7 +38,7 @@ Claude combines these signals to assign both a type and a confidence score. Stro
 |------------|-------|-----------------|--------|
 | High | >= 0.8 | AUTO | Fill missing frontmatter (type, created, tags). Log to changelog. |
 | Medium | 0.5 - 0.8 | PROPOSE | Present classification and target folder. Wait for user approval before applying changes. |
-| Low | < 0.5 | REVIEW | Show the note with Claude's best guess. No action taken. User decides. |
+| Low | < 0.5 | REVIEW | Show the note with the AI's best guess. No action taken. User decides. |
 
 **Score calculation guidance:**
 
@@ -49,17 +49,17 @@ Claude combines these signals to assign both a type and a confidence score. Stro
 
 ## Execution Flow
 
-Claude follows these steps when `/triage` is invoked:
+The AI follows these steps when `/triage` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` from create-utils to rebuild indexes if stale (> 5 min).
 
-2. **Load vault index:** Read `.claude/indexes/vault-index.json` using `loadJson`.
+2. **Load vault index:** Read `{DATA_DIR}/indexes/vault-index.json` using `loadJson`.
 
 3. **Get inbox notes:** Call `getInboxNotes('.', vaultIndex)` from triage-utils.cjs to collect all notes in `00 - Inbox/` that need triage (excluding Daily Notes, templates, and the Inbox.md file itself).
 
 4. **Empty inbox check:** If no inbox notes are found, report: "Inbox is clear -- nothing to triage." and stop.
 
-5. **Classify each note.** For each inbox note, Claude reads the full content and determines:
+5. **Classify each note.** For each inbox note, the AI reads the full content and determines:
    - **Note type** -- one of the 11 valid types: project, area, resource, tool, person, meeting, decision, code-snippet, zettel, daily, review
    - **Confidence** -- high (>= 0.8), medium (0.5 - 0.8), or low (< 0.5) based on signal strength
    - **Target folder** -- via `getTargetFolder(type)` from triage-utils.cjs
@@ -76,7 +76,7 @@ Claude follows these steps when `/triage` is invoked:
 
 9. **Re-scan:** Call `scan('.')` from scanner.cjs after all modifications to update vault indexes.
 
-10. **Log actions** to `.claude/changelog.md` -- record which notes were auto-tagged and which were moved.
+10. **Log actions** to `{DATA_DIR}/changelog.md` -- record which notes were auto-tagged and which were moved.
 
 ### Dry-run mode
 
@@ -140,7 +140,7 @@ Approve proposed moves? (yes/no/select)
 Notes:
 - Auto-applied items are already done by the time the report is shown.
 - Proposed items await user response before any action.
-- Needs Review items require user classification -- Claude will not guess.
+- Needs Review items require user classification -- the AI will not guess.
 
 ## Edge Cases
 
@@ -184,8 +184,8 @@ Returns the canonical target folder for a given note type. Delegates to create-u
 
 ## Limitations
 
-- **Classification relies on Claude's reasoning:** No algorithmic classifier. Classification quality depends on content richness and Claude's contextual understanding. Garbage in, uncertain results out.
+- **Classification relies on AI reasoning:** No algorithmic classifier. Classification quality depends on content richness and the AI's contextual understanding. Garbage in, uncertain results out.
 - **No learning from corrections:** If a user corrects a classification, that correction applies to the single note. /triage does not "learn" from past corrections to improve future classifications (future enhancement opportunity).
 - **Single-pass classification:** Each note is classified independently. Cross-note context (e.g., "these three notes are all about the same project") is not considered.
-- **Tag suggestions are best-effort:** Suggested tags come from Claude's content analysis, not from a controlled vocabulary. Tags may not match existing tag conventions -- user review is recommended.
+- **Tag suggestions are best-effort:** Suggested tags come from the AI's content analysis, not from a controlled vocabulary. Tags may not match existing tag conventions -- user review is recommended.
 - **No batch undo:** Once AUTO actions are applied, they cannot be bulk-reverted. Individual notes can be manually edited to restore previous frontmatter.

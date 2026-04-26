@@ -9,11 +9,11 @@ version: 3.0.0
 
 Creates a new note by selecting the appropriate template, filling frontmatter, substituting all template variables, suggesting wiki-links to related notes, and placing the file in the correct target folder. Supports all 12 note types defined in the vault.
 
-**Invocation style:** Hybrid -- natural language when intent is clear, guided prompts when ambiguous. Show-and-proceed transparency: Claude announces template selection and target folder, then creates without waiting for confirmation.
+**Invocation style:** Hybrid -- natural language when intent is clear, guided prompts when ambiguous. Show-and-proceed transparency: the AI announces template selection and target folder, then creates without waiting for confirmation.
 
 ## Usage
 
-**Natural language (Claude infers type and title):**
+**Natural language (the AI infers type and title):**
 ```
 "create a tool note about Docker"         -> type=tool, title=Docker
 "new project for Website Relaunch"        -> type=project, title=Website Relaunch
@@ -32,7 +32,7 @@ Creates a new note by selecting the appropriate template, filling frontmatter, s
 ```
 /create
 ```
-Claude asks: "What type of note? (project, area, resource, tool, zettel, person, decision, meeting, code-snippet, daily, weekly, monthly)" then asks for the title.
+The AI asks: "What type of note? (project, area, resource, tool, zettel, person, decision, meeting, code-snippet, daily, weekly, monthly)" then asks for the title.
 
 ## Template Mapping
 
@@ -53,7 +53,7 @@ Claude asks: "What type of note? (project, area, resource, tool, zettel, person,
 
 ## Execution Flow
 
-Claude follows these steps when /create is invoked:
+The AI follows these steps when /create is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to refresh vault indexes if stale (older than 5 minutes).
 
@@ -71,7 +71,7 @@ Claude follows these steps when /create is invoked:
    - Standard: `{{date}}`, `{{title}}`, `{{time}}`, `{{yesterday}}`, `{{tomorrow}}`
    - Templater-style: `{{date:YYYY-MM-DD}}`, `{{date:MMMM YYYY}}`, `{{date:ww}}`, `{{date:YYYY}}`
 
-8. **Load vault indexes:** Read `vault-index.json` and `tag-index.json` from `.claude/indexes/`.
+8. **Load vault indexes:** Read `vault-index.json` and `tag-index.json` from `{DATA_DIR}/indexes/`.
 
 9. **Suggest wiki-links:** Call `suggestWikiLinks(type, tags, vaultIndex, tagIndex)` to generate 3-5 ranked suggestions based on shared tags, with the relevant MOC boosted (+2 score).
 
@@ -122,8 +122,8 @@ const filename = buildFileName(type, title, today);
 const content = substituteVariables(templateContent, vars);
 
 // 8. Load indexes
-const vaultIndex = loadJson('.claude/indexes/vault-index.json');
-const tagIndex = loadJson('.claude/indexes/tag-index.json');
+const vaultIndex = loadJson('{DATA_DIR}/indexes/vault-index.json');
+const tagIndex = loadJson('{DATA_DIR}/indexes/tag-index.json');
 
 // 9. Suggest wiki-links
 const suggestions = suggestWikiLinks(type, ['tool'], vaultIndex, tagIndex, 5);
@@ -150,6 +150,6 @@ scan('.');
 ## Limitations
 
 - Does not edit note body text (NEVER zone governance). Only fills template variables and frontmatter.
-- Does not support custom templates beyond the 12 defined types. New template types require updating CLAUDE.md and create-utils.cjs.
+- Does not support custom templates beyond the 12 defined types. New template types require updating the system prompt and create-utils.cjs.
 - Does not auto-create folders. Target folders must already exist in the vault structure.
 - Wiki-link suggestions are based on tag overlap only (Level 1). Semantic similarity deferred to Phase 4.

@@ -7,7 +7,7 @@ version: 3.0.0
 
 # /synthesize -- Knowledge Synthesis
 
-Transforms scattered vault knowledge into connected understanding. Given a topic, Claude discovers related notes, reads their content, and composes a new zettel that synthesizes ideas across sources -- with wiki-link citations and clear AI-generated provenance metadata. The result is a note that tells you "what the vault knows about X" in a way no single note could.
+Transforms scattered vault knowledge into connected understanding. Given a topic, the AI discovers related notes, reads their content, and composes a new zettel that synthesizes ideas across sources -- with wiki-link citations and clear AI-generated provenance metadata. The result is a note that tells you "what the vault knows about X" in a way no single note could.
 
 ## Usage
 
@@ -25,13 +25,13 @@ The synthesis process has three distinct phases:
 |-------|--------|---------|
 | **Discover** | Find related notes | Search by tags, titles, and semantic similarity (if available) |
 | **Read** | Load source content | Read full content of top-N related notes (default: top 10 by relevance) |
-| **Synthesize** | Compose new zettel | Claude reads all source content and writes a coherent summary connecting ideas, identifying patterns, and citing sources via `[[wiki-links]]` |
+| **Synthesize** | Compose new zettel | The AI reads all source content and writes a coherent summary connecting ideas, identifying patterns, and citing sources via `[[wiki-links]]` |
 
 This is NOT a list of note summaries -- it is genuine synthesis that connects ideas across notes and adds the "so what?" layer.
 
 ## Execution Flow
 
-Claude follows these steps when `/synthesize` is invoked:
+The AI follows these steps when `/synthesize` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to rebuild indexes if stale (>5 min).
 
@@ -49,7 +49,7 @@ Claude follows these steps when `/synthesize` is invoked:
 
 5. **Read full content** of each selected note via `fs.readFileSync`. Pass the complete content to the synthesis step.
 
-6. **Claude composes the synthesis** by analyzing all source content:
+6. **The AI composes the synthesis** by analyzing all source content:
    - Extract key ideas, concepts, and insights from each note
    - Identify connections, patterns, contradictions, and themes across notes
    - Write a coherent summary (200-500 words) that connects ideas -- not a bullet list of note summaries
@@ -62,7 +62,7 @@ Claude follows these steps when `/synthesize` is invoked:
 
 9. **Add to relevant MOC** if one exists for the topic (AUTO zone -- no approval needed).
 
-10. **Log creation** to `.claude/changelog.md` with the note path and source count.
+10. **Log creation** to `{DATA_DIR}/changelog.md` with the note path and source count.
 
 ## Output Note Format
 
@@ -77,7 +77,7 @@ tags:
   - synthesis
   - docker
 synthesized: true
-synthesized_by: claude
+synthesized_by: ai
 source_notes:
   - "03 - Resources/Tool -- Docker.md"
   - "01 - Projects/Container Migration.md"
@@ -90,7 +90,7 @@ status: active
 | Field | Purpose |
 |-------|---------|
 | `synthesized: true` | Marks note as AI-generated synthesis |
-| `synthesized_by: claude` | Identifies the AI that created it |
+| `synthesized_by: ai` | Identifies the AI that created it |
 | `source_notes` | Array of vault-relative paths to all source notes |
 
 **Body structure:**
@@ -98,7 +98,7 @@ status: active
 ```markdown
 # Zettel -- {topic}
 
-> Claude-synthesized summary based on vault knowledge.
+> AI-synthesized summary based on vault knowledge.
 
 {synthesis content with [[wiki-links]]}
 
@@ -155,7 +155,7 @@ const { findTopicNotes, createSynthesisNote, topicToTag } = require('./.agents/s
 Async function. Discovers notes related to a topic using three signal layers: tag matching (relevance 0.7), title matching (relevance 0.6, +0.3 boost for dual match), and optional semantic search (relevance = similarity * 0.5). Returns array of `{ path, name, relevance, source }` sorted by relevance descending. Excludes templates, atlas notes, and system files.
 
 **`createSynthesisNote(vaultRoot, topic, content, sourceNotes)`**
-Creates a new zettel in `03 - Resources/` with complete frontmatter including `synthesized: true`, `synthesized_by: claude`, and `source_notes` array. Returns `{ path, name }`. Handles filename collision with date suffix.
+Creates a new zettel in `03 - Resources/` with complete frontmatter including `synthesized: true`, `synthesized_by: ai`, and `source_notes` array. Returns `{ path, name }`. Handles filename collision with date suffix.
 
 **`topicToTag(topic)`**
 Converts a topic string to a tag-safe identifier. Handles edge cases like "Machine Learning" -> "machine-learning" and "C++" -> "c".
@@ -168,7 +168,7 @@ Converts a topic string to a tag-safe identifier. Handles edge cases like "Machi
 
 ## Limitations
 
-- **Synthesis quality depends on source quality:** If source notes are sparse or poorly written, the synthesis will reflect that. Claude cannot add knowledge that is not in the vault.
+- **Synthesis quality depends on source quality:** If source notes are sparse or poorly written, the synthesis will reflect that. The AI cannot add knowledge that is not in the vault.
 - **No incremental updates:** Each synthesis creates a new note. Running `/synthesize Docker` twice creates two separate notes (with date suffix on the second). There is no "update existing synthesis" mode.
 - **Semantic search is optional:** Without the embedding library, discovery relies on tag and title matching only, which may miss semantically related notes that use different terminology.
 - **Top-N cutoff:** Only the top 10 (or --top N) notes are read for synthesis. Lower-ranked notes are excluded even if relevant.

@@ -107,7 +107,7 @@ There are only four:
 
 ---
 
-## Using Claude Code
+## Using the AI Agent
 
 The fastest way to start is the **one-click launcher**:
 
@@ -116,7 +116,7 @@ The fastest way to start is the **one-click launcher**:
 start.bat            # Windows (double-click)
 ```
 
-The launcher checks your system, starts Claude Code, and Claude greets you with a guided setup (language, name, first project).
+The launcher checks your system, starts the AI agent, and greets you with a guided setup (language, name, first project).
 
 Or start manually:
 
@@ -125,7 +125,7 @@ cd Firstbrain
 claude
 ```
 
-Claude reads `CLAUDE.md` on startup and knows all 13 skills. Try:
+The AI reads the system prompt on startup and knows all 15 skills. Try:
 
 ```
 /scan                → Build vault indexes
@@ -147,7 +147,7 @@ ACTION: Create a Flask REST API with user authentication.
 Push to GitHub as my-app.
 ```
 
-Claude reads it, creates the project in `workspace/`, writes code, commits, pushes, and logs everything as markdown in your vault. Use `/watch` to have Claude auto-detect new action files.
+The AI reads it, creates the project in `workspace/`, writes code, commits, pushes, and logs everything as markdown in your vault. Use `/watch` to have the AI auto-detect new action files.
 
 ---
 

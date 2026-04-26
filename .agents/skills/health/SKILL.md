@@ -25,14 +25,14 @@ Quick diagnostic of vault health. Reports orphan notes (0-1 connections) and bro
 
 ## Execution Flow
 
-Claude follows these steps when `/health` is invoked:
+The AI follows these steps when `/health` is invoked:
 
 1. **Ensure fresh indexes:** Call `ensureFreshIndexes('.')` to rebuild indexes if stale (>5 min)
 2. **Load indexes:**
    ```javascript
    const { loadJson } = require('./.agents/skills/scan/utils.cjs');
    const path = require('path');
-   const indexDir = path.join('.', '.claude', 'indexes');
+   const indexDir = path.join('.', '{DATA_DIR}', 'indexes');
    const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
    const linkMap = loadJson(path.join(indexDir, 'link-map.json'));
    ```
@@ -67,7 +67,7 @@ Claude follows these steps when `/health` is invoked:
    - Read each source file containing an auto-fixable broken link
    - Replace the broken link text `[[old target]]` with `[[correct target]]`
    - Write the file back
-   - Log each fix to `.claude/changelog.md` (per governance AUTO zone)
+   - Log each fix to `{DATA_DIR}/changelog.md` (per governance AUTO zone)
 8. **Re-scan:** Call `scan('.')` to update indexes after any fixes are applied
 
 ## Code Example
@@ -82,7 +82,7 @@ const path = require('path');
 ensureFreshIndexes('.');
 
 // Step 2: Load indexes
-const indexDir = path.join('.', '.claude', 'indexes');
+const indexDir = path.join('.', '{DATA_DIR}', 'indexes');
 const vaultIndex = loadJson(path.join(indexDir, 'vault-index.json'));
 const linkMap = loadJson(path.join(indexDir, 'link-map.json'));
 const tagIndex = loadJson(path.join(indexDir, 'tag-index.json'));
@@ -133,7 +133,7 @@ for (const bl of brokenLinks) {
 
 ## Governance
 
-This skill respects the three governance zones defined in `.claude/rules/governance.md`:
+This skill respects the three governance zones defined in `{DATA_DIR}/rules/governance.md`:
 
 | Zone | Action | When |
 |------|--------|------|
@@ -141,7 +141,7 @@ This skill respects the three governance zones defined in `.claude/rules/governa
 | PROPOSE | Present fix candidates for user approval | Multiple possible matches or ambiguous correction |
 | MANUAL | Flag for user attention | No match found -- user must decide |
 
-**Logging:** All auto-fixes are logged to `.claude/changelog.md` as required by the AUTO zone governance rule.
+**Logging:** All auto-fixes are logged to `{DATA_DIR}/changelog.md` as required by the AUTO zone governance rule.
 
 ## Limitations
 

@@ -41,3 +41,6 @@ node_modules/
 
 # Workspace projects (each has its own git repo)
 workspace/*/
+
+# Gemini CLI (local settings)
+.gemini/settings.json

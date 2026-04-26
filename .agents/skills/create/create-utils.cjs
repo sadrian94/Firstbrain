@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
 const { scan } = require('../scan/scanner.cjs');
+const { indexPath } = require('../config.cjs');
 
 // ---------------------------------------------------------------------------
 // Template-to-folder mapping (from CLAUDE.md Quick Reference table -- authoritative)
@@ -271,7 +272,7 @@ function mocUsesDataview(vaultRoot, mocPath) {
  */
 function ensureFreshIndexes(vaultRoot) {
   const resolvedRoot = path.resolve(vaultRoot);
-  const indexDir = path.join(resolvedRoot, '.claude', 'indexes');
+  const indexDir = indexPath(resolvedRoot);
   const scanState = loadJson(path.join(indexDir, 'scan-state.json'));
   const STALE_MS = 5 * 60 * 1000; // 5 minutes
 

@@ -16,8 +16,8 @@ tags:
 ## How It Works
 
 1. Drop a note starting with `PROMPT:` into `00 - Inbox/`
-2. Run `/process` in Claude Code
-3. Claude reads the prompt, creates the requested files, and archives the prompt here
+2. Run `/process` in the AI agent
+3. The AI reads the prompt, creates the requested files, and archives the prompt here
 
 ## All Prompts
 

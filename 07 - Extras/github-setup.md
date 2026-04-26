@@ -20,7 +20,7 @@
 - Description: see release notes in project docs
 
 ## Set Repository Description
-"AI-Native Second Brain & Execution Engine for Obsidian. 15 Claude Code skills, knowledge graph, 4-layer memory, prompt injection defense. You think -- Claude organizes, codes, and ships."
+"AI-Native Second Brain & Execution Engine for Obsidian. 15 AI agent skills, knowledge graph, 4-layer memory, prompt injection defense. You think -- the AI organizes, codes, and ships."
 
 ## Set Website
 https://github.com/BEKO2210

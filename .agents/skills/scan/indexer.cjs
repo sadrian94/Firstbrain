@@ -6,6 +6,8 @@
  */
 'use strict';
 
+const { DATA_DIR } = require('../config.cjs');
+
 /**
  * Build a wiki-link source-to-target mapping with resolution status.
  *
@@ -51,10 +53,10 @@ function buildLinkMap(vaultIndex) {
       let resolved = false;
       let targetPath = null;
 
-      // Skip known exceptions: "New X" placeholder links, .claude/ paths, template variables
+      // Skip known exceptions: "New X" placeholder links, data dir paths, template variables
       const loweredTarget = target.toLowerCase();
       if (KNOWN_EXCEPTIONS.has(loweredTarget) ||
-          target.startsWith('.claude/') ||
+          target.startsWith(`${DATA_DIR}/`) ||
           target.startsWith('{{') && target.endsWith('}}')) {
         resolved = true;
         targetPath = null; // Valid exception, no actual file

@@ -1,5 +1,5 @@
 # Changelog
 
-Significant vault actions logged by Claude.
+Significant vault actions logged by the AI.
 
-<!-- Actions will be logged here as Claude works with the vault -->
+<!-- Actions will be logged here as the AI works with the vault -->

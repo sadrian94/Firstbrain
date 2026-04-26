@@ -7,6 +7,7 @@
 
 const path = require('path');
 const { loadJson } = require('../scan/utils.cjs');
+const { DATA_DIR, indexPath } = require('../config.cjs');
 
 /**
  * Perform full vault health analysis: orphan detection and broken link detection.
@@ -48,8 +49,8 @@ function analyzeHealth(vaultIndex, linkMap) {
     if (notePath.startsWith('06 - Atlas/')) continue;
     if (noteData.name === 'Home' || noteData.name === 'START HERE' ||
         noteData.name === 'Workflow Guide' || noteData.name === 'Tag Conventions') continue;
-    // Exclude .claude/ system files
-    if (notePath.startsWith('.claude/')) continue;
+    // Exclude data dir system files
+    if (notePath.startsWith(`${DATA_DIR}/`)) continue;
 
     const count = connectionCounts[notePath] || 0;
     if (count <= 1) {
@@ -211,7 +212,7 @@ function classifyFix(suggestions) {
  */
 function ensureFreshIndexes(vaultRoot) {
   const resolvedRoot = path.resolve(vaultRoot);
-  const indexDir = path.join(resolvedRoot, '.claude', 'indexes');
+  const indexDir = indexPath(resolvedRoot);
   const scanState = loadJson(path.join(indexDir, 'scan-state.json'));
   const STALE_MS = 5 * 60 * 1000; // 5 minutes
 
