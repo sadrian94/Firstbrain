@@ -1,7 +1,0 @@
-description = "Detect orphan notes and broken wiki-links with suggested fixes"
-prompt = """
-Execute the /health skill. Read and follow the instructions in .agents/skills/health/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

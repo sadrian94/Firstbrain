@@ -1,7 +1,0 @@
-description = "Create today's daily note with template and roll over open items from previous days"
-prompt = """
-Execute the /daily skill. Read and follow the instructions in .agents/skills/daily/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

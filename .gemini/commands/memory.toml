@@ -1,7 +1,0 @@
-description = "View and manage AI memory -- insights, project context, and embedding status"
-prompt = """
-Execute the /memory skill. Read and follow the instructions in .agents/skills/memory/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

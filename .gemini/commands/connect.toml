@@ -1,7 +1,0 @@
-description = "Discover connections using tags, link adjacency, multi-hop graph paths, and structural similarity"
-prompt = """
-Execute the /connect skill. Read and follow the instructions in .agents/skills/connect/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

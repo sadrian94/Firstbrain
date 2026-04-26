@@ -1,7 +1,0 @@
-description = "Create a new note from template with filled frontmatter and wiki-link suggestions"
-prompt = """
-Execute the /create skill. Read and follow the instructions in .agents/skills/create/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

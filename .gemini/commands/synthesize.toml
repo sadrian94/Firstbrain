@@ -1,7 +1,0 @@
-description = "Generate a topic summary from related vault notes with wiki-link citations"
-prompt = """
-Execute the /synthesize skill. Read and follow the instructions in .agents/skills/synthesize/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

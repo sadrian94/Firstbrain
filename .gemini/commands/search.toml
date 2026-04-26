@@ -1,7 +1,0 @@
-description = "Search vault notes by meaning using semantic similarity or keyword matching"
-prompt = """
-Execute the /search skill. Read and follow the instructions in .agents/skills/search/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

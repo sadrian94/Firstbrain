@@ -1,7 +1,0 @@
-description = "Vault maintenance -- frontmatter validation, link health, MOC consistency"
-prompt = """
-Execute the /maintain skill. Read and follow the instructions in .agents/skills/maintain/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

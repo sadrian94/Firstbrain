@@ -1,7 +1,0 @@
-description = "Emergent structure proposals -- MOC suggestions, missed connections, hub detection, orphan rescue"
-prompt = """
-Execute the /propose skill. Read and follow the instructions in .agents/skills/propose/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""

@@ -1,7 +1,0 @@
-description = "Watch Inbox for new action/prompt files and execute them automatically"
-prompt = """
-Execute the /watch skill. Read and follow the instructions in .agents/skills/watch/SKILL.md exactly.
-Use the backing scripts described in the SKILL.md file.
-
-User arguments: {{args}}
-"""
